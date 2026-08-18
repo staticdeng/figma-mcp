@@ -1,0 +1,60 @@
+{
+  "name": "mcp-figma",
+  "version": "0.1.0",
+  "description": "MCP server for Figma design platform - lets AI assistants read designs, export slices and restore HTML+CSS.",
+  "type": "module",
+  "license": "MIT",
+  "author": "",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "figma",
+    "design",
+    "design-to-code",
+    "ai",
+    "cursor",
+    "windsurf",
+    "claude",
+    "claude-desktop",
+    "claude-code",
+    "html-css",
+    "design-tokens",
+    "ui-design",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "mcp-figma": "dist/server.js"
+  },
+  "files": [
+    "dist",
+    "config.example.env",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "dev": "tsx src/server.ts",
+    "start": "node dist/server.js",
+    "prepublishOnly": "npm run build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.18.1",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/node": "^24.5.2",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.2"
+  }
+}

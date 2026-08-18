@@ -1,0 +1,19 @@
+# Node / TypeScript
+node_modules/
+.npm/
+*.tsbuildinfo
+dist/
+coverage/
+
+# Runtime
+.env
+logs/
+data/
+figma-assets/
+
+# Editors
+.DS_Store
+.idea/
+.vscode/
+.cursor/
+.ace-tool/
