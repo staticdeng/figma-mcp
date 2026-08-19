@@ -4,7 +4,7 @@
 
 **让 AI 编程助手直接读取 Figma 设计稿、还原 HTML+CSS、导出切图**
 
-[![npm version](https://img.shields.io/npm/v/mcp-figma)](https://www.npmjs.com/package/mcp-figma)
+[![npm version](https://img.shields.io/npm/v/figma-code-mcp)](https://www.npmjs.com/package/figma-code-mcp)
 [![MIT License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D20-brightgreen)](https://nodejs.org)
 
@@ -14,9 +14,7 @@
 
 ## 这是什么
 
-`mcp-figma` 是 Figma 的 [MCP](https://modelcontextprotocol.io/) 服务器,装上之后 **Cursor、Windsurf、Claude Desktop、Claude Code** 都能直接连接 Figma。AI 可以读取设计稿、还原成 HTML+CSS、提取 Design Tokens、导出切图并下载到本地,全程不用离开编辑器。
-
-> 架构与 [lanhu-mcp](https://github.com/MrDgbot/lanhu-mcp) 对标,把蓝湖的两条还原路径(schema/sketch)统一为 Figma REST API node tree:Auto Layout 节点映射成 flex,非 Auto Layout 映射成 absolute 定位。
+`figma-code-mcp` 是 Figma 的 [MCP](https://modelcontextprotocol.io/) 服务器,装上之后 **Cursor、Windsurf、Claude Desktop、Claude Code** 都能直接连接 Figma。AI 可以读取设计稿、还原成 HTML+CSS、提取 Design Tokens、导出切图并下载到本地,全程不用离开编辑器。
 
 ### 核心能力
 
@@ -27,6 +25,21 @@
 - **MCP Resources & Prompts**:内置前端开发和设计走查 Prompt 模板
 
 ---
+
+## 与 Figma 官方 Dev Mode MCP 的对比
+
+Figma 官方提供了 [Dev Mode MCP server](https://help.figma.com/hc/en-us/articles/32132100833559-Guide-to-the-Dev-Mode-MCP-server)(需 Figma 桌面端 + 付费席位),`figma-code-mcp` 是社区实现,走 REST API,两者定位互补:
+
+| 维度 | Figma 官方 Dev Mode MCP | figma-code-mcp |
+|------|------------------------|-----------|
+| 前置依赖 | Figma 桌面端运行中 | 仅需 REST API token |
+| 席位要求 | 付费席位(Dev / Full seat) | 无 |
+| 连接方式 | `localhost:3845` 本地服务 | 标准 stdio,任意 MCP 客户端 |
+| 资产落地 | 返回 SVG 源码 / 临时图片 URL,靠 agent 自行写文件 | `slices` 模式**直接批量下载到指定目录** |
+| 批量导出 | 围绕桌面端当前选区 | 按 frame 整体导出,支持 `frame="all"` |
+| 附加能力 | Code Connect、变量定义 | HTML+CSS 还原、Design Tokens 提取 |
+
+> 官方 MCP 的工具清单持续更新,以官方文档为准。
 
 ## 安装
 
@@ -39,7 +52,7 @@
   "mcpServers": {
     "figma": {
       "command": "npx",
-      "args": ["-y", "mcp-figma"],
+      "args": ["-y", "figma-code-mcp"],
       "env": { "FIGMA_TOKEN": "your_figma_token_here" }
     }
   }
@@ -53,7 +66,7 @@
   "mcpServers": {
     "figma": {
       "command": "npx",
-      "args": ["-y", "mcp-figma"],
+      "args": ["-y", "figma-code-mcp"],
       "env": { "FIGMA_TOKEN": "your_figma_token_here" }
     }
   }
@@ -63,7 +76,7 @@
 **Claude Code**:
 
 ```bash
-claude mcp add figma -- npx -y mcp-figma
+claude mcp add figma -- npx -y figma-code-mcp
 ```
 
 然后设置环境变量 `FIGMA_TOKEN`。
@@ -158,6 +171,7 @@ figma_design url="https://www.figma.com/design/KEY/File?node-id=12-345" mode="to
 - **切图 URL 临时**:Figma export 返回的 S3 链接约 14 天失效,所以**必须下载到本地**,HTML 直接引用本地路径
 
 ---
+
 
 ## 与 lanhu-mcp 的关键差异
 

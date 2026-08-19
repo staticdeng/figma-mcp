@@ -1,13 +1,13 @@
 {
-  "name": "mcp-figma",
-  "version": "0.1.0",
+  "name": "figma-code-mcp",
+  "version": "1.0.0",
   "description": "MCP server for Figma design platform - lets AI assistants read designs, export slices and restore HTML+CSS.",
   "type": "module",
   "license": "MIT",
-  "author": "",
+  "author": "staticdeng",
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "https://github.com/staticdeng/figma-mcp"
   },
   "keywords": [
     "mcp",
@@ -31,7 +31,7 @@
     "node": ">=20"
   },
   "bin": {
-    "mcp-figma": "dist/server.js"
+    "figma-code-mcp": "dist/server.js"
   },
   "files": [
     "dist",

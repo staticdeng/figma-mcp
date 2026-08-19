@@ -104,7 +104,7 @@ export class FigmaClient {
     return {
       "X-Figma-Token": this.token ?? "",
       Accept: "application/json",
-      "User-Agent": "mcp-figma/0.1.0",
+      "User-Agent": "figma-code-mcp/1.0.0",
     };
   }
 
