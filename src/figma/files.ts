@@ -230,7 +230,16 @@ export async function exportSlices(
 ): Promise<FigmaSlicesResult> {
   const candidates: SliceCandidate[] = [];
   for (const root of rootNodes) {
-    candidates.push(...collectSliceCandidates(root));
+    // 根节点是 frame/容器时,自身不当切图(整图导出由 analyze 的封面负责),从子节点开始收集
+    const rootType = String(root.type ?? "");
+    if (isFrameType(rootType) || rootType === "GROUP") {
+      const children = Array.isArray(root.children) ? root.children : [];
+      for (const child of children) {
+        candidates.push(...collectSliceCandidates(child, String(root.name ?? "")));
+      }
+    } else {
+      candidates.push(...collectSliceCandidates(root));
+    }
   }
 
   const absSliceDir = resolveProjectPath(outputDir, "slices");
